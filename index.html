@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#EFEFEF">
+  <meta name="apple-mobile-web-app-title" content="BUFF CALC.">
+  <title>BUFF CALC. | ELDEN RING NIGHTREIGN</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/icon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-180.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+    <symbol id="icon-sword" viewBox="0 0 24 24"><path d="m13 19-8-8m2 2 9-9 5-1-1 5-9 9M8 16l-5 5m0-3 3 3"/></symbol>
+    <symbol id="icon-magic" viewBox="0 0 24 24"><path d="m12 2 1.9 5.1L19 9l-5.1 1.9L12 16l-1.9-5.1L5 9l5.1-1.9L12 2Zm7 12v6m-3-3h6M5 15v4m-2-2h4"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.5 15A8.7 8.7 0 0 1 9 3.5 8.8 8.8 0 1 0 20.5 15Z"/></symbol>
+    <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M5 20v-7m7 7V5m7 15V9" stroke-width="5"/></symbol>
+    <symbol id="icon-table" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16m-10 0v10"/></symbol>
+    <symbol id="icon-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 7-8m-5 0h5v5"/></symbol>
+    <symbol id="icon-skill" viewBox="0 0 24 24"><path d="M13 2 5 13h6l-1 9 9-12h-6l1-8Z"/></symbol>
+    <linearGradient id="flame-outer" x2="0" y2="1">
+      <stop stop-color="#86B7FF" stop-opacity=".20"/><stop offset=".48" stop-color="#86B7FF" stop-opacity=".76"/><stop offset="1" stop-color="#5E6FEA"/>
+    </linearGradient>
+    <linearGradient id="flame-inner" x2="0" y2="1">
+      <stop stop-color="#5E6FEA" stop-opacity=".10"/><stop offset=".46" stop-color="#5E6FEA"/><stop offset=".75" stop-color="#3E5FD8"/><stop offset="1" stop-color="#243D92"/>
+    </linearGradient>
+    <symbol id="invader-flame" viewBox="0 0 52 62">
+      <path fill="url(#flame-outer)" d="M7 60C1 55 1 49 5 41c4-7 2-12 2-16 4 3 5 7 5 9 4-5 4-9 3-13-1-5 1-8 3-12 0 7 5 9 5 17 5-5 10-11 7-19 6 4 7 10 6 15-1 3 0 5 1 7 3-2 4-6 5-11 3 5 2 11 1 16-1 5 5 5 6 14 1 5-1 9-5 12Z"/>
+      <path fill="url(#flame-inner)" d="M11 60c-4-5-2-10 1-15 2-4 3-7 2-12 4 2 4 5 4 8 4-6 4-10 3-14 4 3 5 8 5 11 5-6 7-8 6-17 4 4 4 10 3 15-1 4 0 7 2 9 2-3 2-6 2-8 5 4 6 10 5 16-1 3-2 5-4 7Z"/>
+      <path fill="#D8EEFF" d="M13 18c1-3 1-5 0-7 3 2 3 5 0 7Zm26-7c0-2 2-4 1-7 2 2 2 5-1 7ZM5 32c0-2-1-5-3-6 0 3 1 5 3 6Z"/>
+    </symbol>
+  </svg>
+  <header class="site-header wrap">
+    <div class="masthead">
+      <img class="masthead-mark" src="./assets/icon-180.png" width="38" height="38" alt="">
+      <div><h1>BUFF CALC<span>.</span></h1><p>ELDEN RING NIGHTREIGN</p></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="page-switch" aria-label="ページ切り替え">
+      <button type="button" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#icon-sword"></use></svg><span>近接・戦技</span></button>
+      <button type="button" disabled aria-label="PAGE 02 魔術・祈祷 未実装"><svg class="icon" aria-hidden="true"><use href="#icon-magic"></use></svg><span>魔術・祈祷 <em>未実装</em></span></button>
+    </nav>
+
+    <section aria-labelledby="build-title">
+      <h2 id="build-title" class="sr-only">ビルド設定</h2>
+      <div class="build-switch" role="group" aria-label="表示ビルド">
+        <button type="button" data-build="0" aria-pressed="true"><span><i></i> BUILD A</span><small data-build-slots></small></button>
+        <button type="button" data-build="1" aria-pressed="false"><span><i></i> BUILD B</span><small data-build-slots></small></button>
+      </div>
+      <div id="build-cards"></div>
+      <div class="pagination" aria-label="ビルドのページ切り替え">
+        <button type="button" id="previous" aria-label="BUILD Aへ">‹</button>
+        <span class="dots" id="dots" role="img" aria-label="1 / 2"><i></i><i></i></span>
+        <button type="button" id="next" aria-label="BUILD Bへ">›</button>
+      </div>
+      <p class="swipe-hint hint">左右にスワイプしてビルドを切り替え</p>
+    </section>
+
+    <section aria-labelledby="result-title">
+      <div class="section-head"><h2 id="result-title"><svg class="icon" aria-hidden="true"><use href="#icon-chart"></use></svg> RESULT</h2><span>比較結果</span></div>
+      <article class="card ratio-card">
+        <h3>戦技の攻撃属性割合</h3>
+
+        <div class="characters">
+          <figure class="physical" aria-label="追跡者">
+            <div class="plate"><img id="wylder" src="./assets/wylder.png" alt=""></div>
+            <figcaption><strong id="physical-ratio">100%</strong><small lang="en">PHYSICAL</small><span>物理</span></figcaption>
+          </figure>
+          <div class="ratio-center" aria-hidden="true">RATIO <span>⇆</span></div>
+          <figure class="elemental" aria-label="レディ">
+            <div class="plate"><img id="duchess" src="./assets/duchess.png" alt=""></div>
+            <figcaption><strong id="elemental-ratio">0%</strong><small lang="en">ELEMENTAL</small><span>属性</span></figcaption>
+          </figure>
+        </div>
+        <div class="ratio-bar" aria-hidden="true"><div id="physical-bar"></div></div>
+        <div class="ratio-switch" role="group" aria-label="戦技の物理・属性割合">
+          <button type="button" data-ratio="1" aria-pressed="true">物理100%</button>
+          <button type="button" data-ratio="0.5" aria-pressed="false">ちいかわ！</button>
+          <button type="button" data-ratio="0" aria-pressed="false">属性100%</button>
+        </div>
+        <p class="sr-only">BUILD A・B共通の比較条件です。50：50は比較用の簡略モデルで、イラストは装飾です。</p>
+      </article>
+      <div id="comparisons" class="comparisons"></div>
+      <details id="all-ratios" class="card">
+        <summary><span><svg class="icon" aria-hidden="true"><use href="#icon-table"></use></svg> 全属性割合の戦技比較</span></summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">戦技種別</th><th scope="col" aria-label="BUILD A">A</th><th scope="col" aria-label="BUILD B">B</th></tr></thead>
+            <tbody id="all-results"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <div class="reset-row"><button type="button" id="reset"><span aria-hidden="true">↺</span> 初期設定に戻す</button></div>
+  </main>
+  <footer><div class="wrap footer-inner"><strong>BUFF CALC.</strong><span>ELDEN RING NIGHTREIGN</span></div></footer>
+
+  <template id="build-template">
+    <article class="card build-card">
+      <header class="build-head"><h3><i></i> <span data-value="name"></span></h3><button type="button" data-clear>クリア</button></header>
+      <div class="build-body">
+        <div class="normal">
+          <h4>通常遺物</h4>
+          <div class="relics">
+            <label class="relic red">
+              <span class="relic-plate"><img src="./assets/red-hal.png" alt=""></span>
+              <span class="relic-caption"><input type="checkbox" data-field="red" aria-label="赤ハル（安寧の意志）"><strong>赤ハル</strong></span>
+            </label>
+            <label class="relic blue">
+              <span class="relic-plate"><img src="./assets/blue-hal.png" alt=""></span>
+              <span class="relic-caption"><input type="checkbox" data-field="blue" aria-label="青ハル（安寧者の意思）"><strong>青ハル</strong></span>
+            </label>
+          </div>
+          <p class="sr-only">1個につき 近接 +6% ／ 戦技 +15%</p>
+          <div class="invasions">
+            <div class="group-head"><h4><svg class="icon" aria-hidden="true"><use href="#icon-moon"></use></svg> 夜侵入撃破数</h4><div class="invaders" aria-hidden="true">
+              <span class="invader"><svg class="invader-flame"><use href="#invader-flame"></use></svg><img src="./assets/invader-1.png" alt=""></span>
+              <span class="invader"><svg class="invader-flame"><use href="#invader-flame"></use></svg><img src="./assets/invader-2.png" alt=""></span>
+              <span class="invader"><svg class="invader-flame"><use href="#invader-flame"></use></svg><img src="./assets/invader-3.png" alt=""></span>
+              <span class="invader"><svg class="invader-flame"><use href="#invader-flame"></use></svg><img src="./assets/invader-4.png" alt=""></span>
+            </div><span class="gain" data-value="invasionsGain"></span></div>
+            <div class="ranges" data-ranges="invasions"></div>
+          </div>
+        </div>
+        <div class="deep">
+          <div class="group-head"><h4>深層遺物</h4><strong class="slot-count" data-value="slots"></strong></div>
+          <div class="slots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="deep-groups">
+            <div class="physical">
+              <div class="group-head"><h4><svg class="icon" aria-hidden="true"><use href="#icon-sword"></use></svg> 物理攻撃力上昇</h4><span class="gain" data-value="physicalGain"></span></div>
+              <div class="ranges" data-ranges="physical"></div>
+            </div>
+            <div class="elemental">
+              <div class="group-head"><h4><svg class="icon" aria-hidden="true"><use href="#icon-magic"></use></svg> 属性攻撃力上昇</h4><span class="gain" data-value="elementalGain"></span></div>
+              <div class="ranges" data-ranges="elemental"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="build-totals">
+        <div><span>近接攻撃（物理）</span><strong data-value="melee"></strong><small data-value="meleeGain"></small></div>
+        <div><span>戦技攻撃</span><strong data-value="skill"></strong><small data-value="skillGain"></small></div>
+      </div>
+    </article>
+  </template>
+
+  <template id="range-template">
+    <div class="range-row">
+      <div class="range-heading"><label><span></span><small></small></label><output></output></div>
+      <input type="range" min="0" step="1" value="0">
+      <div class="range-ticks" aria-hidden="true"></div>
+    </div>
+  </template>
+
+  <template id="comparison-template">
+    <article class="card comparison">
+      <h3><svg class="icon" aria-hidden="true"><use href="#icon-sword"></use></svg> <span></span></h3>
+      <div class="comparison-line side-a"><span><i></i> BUILD A</span><strong data-value="a"></strong><div class="bar" aria-hidden="true"><div></div></div><small data-value="gainA"></small></div>
+      <div class="comparison-line side-b"><span><i></i> BUILD B</span><strong data-value="b"></strong><div class="bar" aria-hidden="true"><div></div></div><small data-value="gainB"></small></div>
+      <div class="verdict"><strong><svg class="icon" aria-hidden="true"><use href="#icon-trend"></use></svg><span></span></strong><div><small class="sr-only">相対差</small><span></span></div></div>
+    </article>
+  </template>
+</body>
+</html>
